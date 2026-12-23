@@ -69,7 +69,7 @@ There is also a [GitHub Actions workflow](.github/workflows/security.yml) that r
 - [Gitleaks](https://github.com/gitleaks/gitleaks) on the whole git history
 - [Trivy](https://trivy.dev/latest/docs/target/filesystem/) on the dependencies
 
-If a scan finds something, that step fails. The runs from the first version of this repo are [here](https://github.com/bobelai0/flask-security-assessment/actions).
+If a scan finds something, that step fails. The runs are [here](https://github.com/bobelai0/flask-helpdesk-security/actions).
 
 ## Limitations
 

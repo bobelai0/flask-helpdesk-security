@@ -27,7 +27,7 @@ I only used Burp as a proxy here. The tests that need a login use Flask's test c
 
 ## Automated scans
 
-These are from the [first GitHub Actions run](https://github.com/bobelai0/flask-security-assessment/actions/runs/51254537073) with Python 3.13, on the first version of this repo:
+These are from [this GitHub Actions run](https://github.com/bobelai0/flask-helpdesk-security/actions/runs/51274142042) with Python 3.13:
 
 - pytest: 8 passed
 - Semgrep: ran 151 rules on 2 files, 0 findings
