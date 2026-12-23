@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Edit' if ticket else 'New' }} ticket - Help Desk{% endblock %}
+{% block content %}
+<h1>{{ 'Edit ticket #%d' % ticket.id if ticket else 'New ticket' }}</h1>
+<form method="post" class="card">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <label>Title
+    <input name="title" maxlength="100" required
+      value="{{ request.form.get('title', ticket.title if ticket else '') }}"></label>
+  <label>Description
+    <textarea name="description" rows="6" maxlength="2000" required>
+{{ request.form.get('description', ticket.description if ticket else '') }}</textarea></label>
+  <label>Priority
+    <select name="priority">
+      {% for p in priorities %}
+      <option {{ 'selected' if p == request.form.get('priority', ticket.priority if ticket else 'Medium') }}>{{ p }}</option>
+      {% endfor %}
+    </select></label>
+  {% if ticket and g.user.role == 'admin' %}
+  <label>Status
+    <select name="status">
+      {% for s in statuses %}
+      <option {{ 'selected' if s == request.form.get('status', ticket.status) }}>{{ s }}</option>
+      {% endfor %}
+    </select></label>
+  {% endif %}
+  <button>Save</button>
+</form>
+{% endblock %}

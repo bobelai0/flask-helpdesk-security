@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Search - Help Desk{% endblock %}
+{% block content %}
+<h1>Search my tickets</h1>
+<form method="get" class="search">
+  <input name="q" value="{{ query }}" aria-label="Search by title" placeholder="Search by title">
+  <button>Search</button>
+</form>
+{% include "_ticket_table.html" %}
+{% endblock %}

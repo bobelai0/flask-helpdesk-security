@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Register - Help Desk{% endblock %}
+{% block content %}
+<h1>Create an account</h1>
+<form method="post" class="card">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <label>Username <input name="username" autocomplete="username" minlength="3" maxlength="30" required></label>
+  <label>Password (10 or more characters)
+    <input name="password" type="password" autocomplete="new-password" minlength="10" maxlength="128" required></label>
+  <button>Register</button>
+</form>
+{% endblock %}

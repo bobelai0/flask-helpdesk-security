@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Ticket {{ ticket.id }} - Help Desk{% endblock %}
+{% block content %}
+<h1>#{{ ticket.id }}: {{ ticket.title }}</h1>
+<p class="meta">Opened by {{ ticket.owner }} on {{ ticket.created_at }} &middot;
+  Priority: {{ ticket.priority }} &middot; Status: {{ ticket.status }}</p>
+<div class="card description">{{ ticket.description }}</div>
+<p><a class="button" href="{{ url_for('edit_ticket', ticket_id=ticket.id) }}">Edit ticket</a></p>
+{% endblock %}
